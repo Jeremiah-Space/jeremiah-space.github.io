@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /care/
+Disallow: /api/
+
+Sitemap: https://jeremiah-space.github.io/sitemap.xml
