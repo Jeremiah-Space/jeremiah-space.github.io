@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예배 | 은혜교회</title>
+<meta name="description" content="예배 시간과 장소를 안내합니다.">
+<meta name="_csrf_header" content="X-XSRF-TOKEN">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/600.css">
+<link rel="stylesheet" href="/demo-files/tpl-small/css/style.css">
+
+<style>#cb{display:none!important}</style></head>
+<body>
+
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/demo-files/tpl-small/index.html"><img class="brand-mark" src="/demo-files/tpl-small/img/logo-mark.png" alt=""><span class="brand-text">은혜교회</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">메뉴
+      <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="/demo-files/tpl-small/index.html">홈</a></li>
+        <li><a href="/demo-files/tpl-small/about/index.html">교회소개</a></li>
+        <li><a href="/demo-files/tpl-small/worship/index.html" aria-current="page">예배</a></li>
+        <li><a href="/demo-files/tpl-small/sermons/index.html">말씀</a></li>
+        <li><a href="/demo-files/tpl-small/education/index.html">교육·양육</a></li>
+        <li><a href="/demo-files/tpl-small/community/index.html">공동체</a></li>
+        <li><a href="/demo-files/tpl-small/news/index.html">소식·주보</a></li>
+        <li><a href="/demo-files/tpl-small/newcomer/index.html">새가족 등록</a></li>
+      </ul>
+      
+        <a class="btn-new" href="#" id="auth-btn">로그인</a>
+        
+      
+      
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero"><img src="/demo-files/tpl-small/img/hero-seats.jpg" alt="" style="object-position:center 55%"><h1>예배</h1></div>
+  <div class="wrap page-head">
+    <h2 class="reveal">하나님과 만나는 시간</h2>
+    <p class="reveal" style="--d:90ms">예배 시간과 장소를 안내합니다.</p>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+
+  <section class="section wrap" aria-labelledby="w-title" style="padding-top:56px">
+    <div class="section-title reveal"><h2 id="w-title">예배 안내</h2><p>예배를 고르면 시간과 안내가 바뀝니다.</p></div>
+    <div class="worship-box reveal">
+      <div class="mark"><img src="/demo-files/tpl-small/img/cross.jpg" alt="원목 벽에 걸린 십자가 명패" style="object-position:72% 40%"></div>
+      <div class="worship-panel" id="worship-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+        <h3>주일 1부 예배</h3>
+        <p class="when">주일 오전 9:00</p>
+        <p class="desc">교사 예배</p>
+      </div>
+      <div class="worship-tabs" role="tablist" aria-label="예배 목록" aria-orientation="vertical">
+        <button role="tab" id="tab-0" aria-controls="worship-panel" aria-selected="true" data-name="주일 1부 예배" data-when="주일 오전 9:00" data-desc="교사 예배">주일 1부 예배</button><button role="tab" id="tab-1" aria-controls="worship-panel" aria-selected="false" tabindex="-1" data-name="주일 2부 예배" data-when="주일 오전 11:00" data-desc="온 성도가 함께 드리는 주일 예배입니다.">주일 2부 예배</button><button role="tab" id="tab-2" aria-controls="worship-panel" aria-selected="false" tabindex="-1" data-name="어린이 예배" data-when="주일 낮 12:00" data-desc="어린이들이 드리는 주일 예배입니다.">어린이 예배</button><button role="tab" id="tab-3" aria-controls="worship-panel" aria-selected="false" tabindex="-1" data-name="수요예배" data-when="수요일 개별 연락" data-desc="제자훈련 · 성경공부">수요예배</button><button role="tab" id="tab-4" aria-controls="worship-panel" aria-selected="false" tabindex="-1" data-name="금요기도회" data-when="금요일 오후 9:00" data-desc="한 주를 마무리하며 함께 기도합니다.">금요기도회</button><button role="tab" id="tab-5" aria-controls="worship-panel" aria-selected="false" tabindex="-1" data-name="새벽예배" data-when="월~금 오전 5:00" data-desc="하루를 말씀과 기도로 시작합니다.">새벽예배</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="t-title" style="padding-top:0">
+    <div class="section-title reveal"><h2 id="t-title">예배 시간표</h2></div>
+    <div class="times">
+      <figure class="times-photo reveal"><img src="/demo-files/tpl-small/img/hero-seats.jpg" alt="예배실"><figcaption>예배실</figcaption></figure>
+      <table class="timetable reveal" style="--d:90ms">
+        <caption class="sr-only">예배 시간표</caption>
+        <thead><tr><th scope="col">예배</th><th scope="col">요일</th><th scope="col">시간</th><th scope="col">안내</th></tr></thead>
+        <tbody>
+          <tr><td class="t">주일 1부 예배</td><td>주일</td><td>오전 9:00</td><td>교사 예배</td></tr>
+          <tr><td class="t">주일 2부 예배</td><td>주일</td><td>오전 11:00</td><td>온 성도가 함께 드리는 주일 예배입니다.</td></tr>
+          <tr><td class="t">어린이 예배</td><td>주일</td><td>낮 12:00</td><td>어린이들이 드리는 주일 예배입니다.</td></tr>
+          <tr><td class="t">수요예배</td><td>수요일</td><td>개별 연락</td><td>제자훈련 · 성경공부</td></tr>
+          <tr><td class="t">금요기도회</td><td>금요일</td><td>오후 9:00</td><td>한 주를 마무리하며 함께 기도합니다.</td></tr>
+          <tr><td class="t">새벽예배</td><td>월~금</td><td>오전 5:00</td><td>하루를 말씀과 기도로 시작합니다.</td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  
+  <section class="gallery" aria-label="교회 사진">
+    <div class="label reveal"><h2>은혜교회 갤러리</h2><p>예배실과 교회 곳곳</p></div>
+    <div class="g-track">
+      <div class="g-row">
+        <img src="/demo-files/tpl-small/img/hero-sanctuary.jpg" alt="강대상 쪽에서 본 예배실"><img src="/demo-files/tpl-small/img/cross.jpg" alt="원목 루버 벽에 걸린 십자가 명패"><img src="/demo-files/tpl-small/img/hero-seats.jpg" alt="창가로 햇빛이 드는 예배실 의자"><img src="/demo-files/tpl-small/img/season.jpg" alt="부활절에 꾸민 예배실"><img src="/demo-files/tpl-small/img/building.jpg" alt="교회가 있는 건물 외관"><img src="/demo-files/tpl-small/img/kids.jpg" alt="교회학교 아이들"><img src="/demo-files/tpl-small/img/lobby.jpg" alt="예배 뒤 로비에서 이야기 나누는 교인들">
+        <img src="/demo-files/tpl-small/img/hero-sanctuary.jpg" alt="" aria-hidden="true"><img src="/demo-files/tpl-small/img/cross.jpg" alt="" aria-hidden="true"><img src="/demo-files/tpl-small/img/hero-seats.jpg" alt="" aria-hidden="true"><img src="/demo-files/tpl-small/img/season.jpg" alt="" aria-hidden="true"><img src="/demo-files/tpl-small/img/building.jpg" alt="" aria-hidden="true"><img src="/demo-files/tpl-small/img/kids.jpg" alt="" aria-hidden="true"><img src="/demo-files/tpl-small/img/lobby.jpg" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img class="f-mark" src="/demo-files/tpl-small/img/logo-mark.png" alt=""><span class="f-logo f-logo-text">은혜교회</span>
+    <dl>
+      <div><dt>주소</dt><dd>서울특별시 ○○구 은혜로 12</dd></div>
+      <div><dt>전화</dt><dd><a href="tel:020000000">02-000-0000</a></dd></div>
+      <div><dt>이메일</dt><dd><a href="mailto:church@example.com">church@example.com</a></dd></div>
+      <div><dt>유튜브</dt><dd><a href="https://www.youtube.com/@은혜교회" target="_blank" rel="noopener">@은혜교회</a></dd></div>
+    </dl>
+    <p class="copy"><a class="f-policy" href="/demo-files/tpl-small/privacy/index.html"><b>개인정보처리방침</b></a> · <a class="f-policy" href="/demo-files/tpl-small/terms/index.html">이용약관</a><br>
+      © <span>2026</span> <span>은혜교회</span><span> (Grace Church)</span></p>
+  </div>
+</footer>
+
+
+<script src="/demo-files/tpl-small/js/main.js"></script>
+
+
+</body>
+</html>

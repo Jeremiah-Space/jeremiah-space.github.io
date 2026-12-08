@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<!-- 중형 설교 목록 (시안 mockup/medium/sermons.html, 보고서 44 · 45). 광성 4열 카드 ↔ 삼광 목록형 (FR-N2-07). 예배 고르기 · 찾기 · 쪽 나눔은 서버가 한다 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설교 | 은혜교회</title>
+<meta name="description" content="은혜교회 설교 영상">
+<meta name="_csrf_header" content="X-XSRF-TOKEN">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/demo-files/tpl-medium/medium/medium.css">
+<link rel="stylesheet" href="/demo-files/tpl-medium/medium/sub.css">
+<style>#cb{display:none!important}</style></head>
+<body>
+
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd">
+  <div class="hd__in">
+    <p class="logo-h1"><a class="logo" href="/demo-files/tpl-medium/index.html"><img src="/demo-files/tpl-medium/img/logo-mark.png" alt=""><span><small>○○교단</small>은혜교회</span></a></p>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="/demo-files/tpl-medium/about/pastor/index.html">교회소개</a><ul><li><a href="/demo-files/tpl-medium/about/pastor/index.html">담임목사 인사말</a></li><li><a href="/demo-files/tpl-medium/about/vision/index.html">교회 비전</a></li><li><a href="/demo-files/tpl-medium/about/history/index.html">교회 연혁</a></li><li><a href="/demo-files/tpl-medium/about/staff/index.html">섬기는 이들</a></li><li><a href="/demo-files/tpl-medium/about/map/index.html">오시는 길</a></li></ul></li>
+        <li class="is-here"><a href="/demo-files/tpl-medium/worship/times/index.html" aria-current="true">예배와말씀</a><ul><li><a href="/demo-files/tpl-medium/worship/times/index.html">예배 시간</a></li><li><a href="/demo-files/tpl-medium/sermons/index.html">설교</a></li><li><a href="/demo-files/tpl-medium/worship/bulletin/index.html">주보</a></li></ul></li>
+        <li><a href="/demo-files/tpl-medium/education/school/index.html">교육과양육</a><ul><li><a href="/demo-files/tpl-medium/education/school/index.html">교회학교</a></li><li><a href="/demo-files/tpl-medium/education/study/index.html">성경공부</a></li><li><a href="/demo-files/tpl-medium/education/training/index.html">제자훈련</a></li></ul></li>
+        <li><a href="/demo-files/tpl-medium/community/parish/index.html">공동체</a><ul><li><a href="/demo-files/tpl-medium/community/parish/index.html">교구 · 목장</a></li><li><a href="/demo-files/tpl-medium/community/mission/index.html">선교회</a></li><li><a href="/demo-files/tpl-medium/community/prayer/index.html">기도 요청</a></li></ul></li>
+        <li><a href="/demo-files/tpl-medium/news/notice/index.html">소식</a><ul><li><a href="/demo-files/tpl-medium/news/notice/index.html">교회 소식</a></li><li><a href="/demo-files/tpl-medium/news/board/index.html">게시판</a></li><li><a href="/demo-files/tpl-medium/news/calendar/index.html">일정</a></li><li><a href="/demo-files/tpl-medium/news/album/index.html">교회 앨범</a></li></ul></li>
+        <li><a href="/demo-files/tpl-medium/newcomer/guide/index.html">새가족</a><ul><li><a href="/demo-files/tpl-medium/newcomer/guide/index.html">새가족 안내</a></li><li><a href="/demo-files/tpl-medium/newcomer/form/index.html">새가족 등록</a></li></ul></li>
+      </ul>
+    </nav>
+    <p class="hd__util">
+      <a href="#">로그인</a><a href="#">회원가입</a>
+      
+    </p>
+    <button class="hd__menu" type="button" aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="휴대폰 메뉴" hidden></nav>
+
+<!-- 표어 띠 (삼광 하위 공통 틀): 남색 면 + 오른쪽 사진, 올해 표어 · 말씀 출처 -->
+<section class="motto" aria-label="올해 표어">
+  <img src="/demo-files/tpl-medium/img/cross.jpg" alt="">
+  <div class="wrap motto__in">
+    <p class="motto__word">힘써 여호와를 알자</p>
+    <p class="motto__ref">2026 은혜교회 표어 · 호세아 6장 3절</p>
+  </div>
+</section>
+
+<!-- 휴대폰: 큰 메뉴 줄 + 하위 메뉴 줄 (삼광 모바일), 넓은 화면에서는 숨김 -->
+<nav class="subtabs" aria-label="휴대폰 하위 메뉴">
+  <ul class="subtabs__main"><li><a href="/demo-files/tpl-medium/about/pastor/index.html">교회소개</a></li><li><a href="/demo-files/tpl-medium/worship/times/index.html" aria-current="true">예배와말씀</a></li><li><a href="/demo-files/tpl-medium/education/school/index.html">교육과양육</a></li><li><a href="/demo-files/tpl-medium/community/parish/index.html">공동체</a></li><li><a href="/demo-files/tpl-medium/news/notice/index.html">소식</a></li><li><a href="/demo-files/tpl-medium/newcomer/guide/index.html">새가족</a></li></ul>
+  <ul class="subtabs__sub" data-lnb><li><a href="/demo-files/tpl-medium/worship/times/index.html">예배 시간</a></li><li><a href="/demo-files/tpl-medium/sermons/index.html" aria-current="page">설교</a></li><li><a href="/demo-files/tpl-medium/worship/bulletin/index.html">주보</a></li></ul>
+</nav>
+
+
+<div class="wrap sub">
+  <aside class="lnb" aria-label="예배와말씀 하위 메뉴">
+  <h2 class="lnb__title">예배와말씀</h2>
+  <ul data-lnb><li><a href="/demo-files/tpl-medium/worship/times/index.html">예배 시간</a></li><li><a href="/demo-files/tpl-medium/sermons/index.html" aria-current="page">설교</a></li><li><a href="/demo-files/tpl-medium/worship/bulletin/index.html">주보</a></li></ul>
+</aside>
+
+  <main id="main" class="sub__body">
+    <p class="crumb"><a href="/demo-files/tpl-medium/index.html">홈</a> › 예배와말씀 › <span>설교</span></p>
+    <section aria-labelledby="h-sermons">
+      <h1 class="page__title" id="h-sermons">설교</h1>
+      <nav class="chips sm2__chips" aria-label="예배 고르기"><a href="/demo-files/tpl-medium/sermons/index.html" aria-current="page">전체</a><a href="/demo-files/tpl-medium/sermons/index.html">금요 기도회</a><a href="/demo-files/tpl-medium/sermons/index.html">새벽 기도회</a><a href="/demo-files/tpl-medium/sermons/index.html">수요 성경공부</a><a href="/demo-files/tpl-medium/sermons/index.html">주일 설교</a></nav>
+      <div class="tb">
+        <div class="tb__view" role="group" aria-label="보기">
+          <button type="button" aria-pressed="true" data-view="grid" aria-label="카드형으로 보기"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
+          <button type="button" aria-pressed="false" data-view="list" aria-label="목록형으로 보기"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <span class="tb__count">전체 설교 <b>8</b>개</span>
+        </div>
+        <form class="tb__search" role="search" action="/demo-files/tpl-medium/sermons/index.html" method="get"><label class="skip" for="sk">찾을 곳</label><select id="sk" name="field"><option value="title">제목</option><option value="scripture">본문</option><option value="preacher">설교자</option></select><label class="skip" for="q">찾을 말</label><input id="q" name="q" type="search" maxlength="50" value=""><button type="submit">찾기</button></form>
+      </div>
+      <ul class="sm sm2" data-rv><li data-cat="주일 설교"><a href="/demo-files/tpl-medium/sermons/8/index.html"><span class="sm__no">8</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/pulpit.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">주일 설교</small><b>힘써 여호와를 알자 (샘플)</b><span class="sm__v">호세아 6:1-3</span><span class="sm__who">담임목사</span><time datetime="2026-12-06">2026-12-06</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li><li data-cat="새벽 기도회"><a href="/demo-files/tpl-medium/sermons/7/index.html"><span class="sm__no">7</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/hero-seats.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">새벽 기도회</small><b>오늘의 말씀 묵상 (샘플)</b><span class="sm__v">시편 5:3</span><span class="sm__who">이소망 부목사</span><time datetime="2026-12-05">2026-12-05</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li><li data-cat="금요 기도회"><a href="/demo-files/tpl-medium/sermons/6/index.html"><span class="sm__no">6</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/prayer.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">금요 기도회</small><b>기도하는 교회 (샘플)</b><span class="sm__v">사도행전 2:42-47</span><span class="sm__who">박요셉 부목사</span><time datetime="2026-12-04">2026-12-04</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li><li data-cat="수요 성경공부"><a href="/demo-files/tpl-medium/sermons/5/index.html"><span class="sm__no">5</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/biblestudy.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">수요 성경공부</small><b>믿음으로 사는 사람 (샘플)</b><span class="sm__v">로마서 1:16-17</span><span class="sm__who">담임목사</span><time datetime="2026-12-02">2026-12-02</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li><li data-cat="주일 설교"><a href="/demo-files/tpl-medium/sermons/4/index.html"><span class="sm__no">4</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/hero-sanctuary.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">주일 설교</small><b>감사로 드리는 예배 (샘플)</b><span class="sm__v">시편 100:1-5</span><span class="sm__who">담임목사</span><time datetime="2026-11-29">2026-11-29</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li><li data-cat="금요 기도회"><a href="/demo-files/tpl-medium/sermons/3/index.html"><span class="sm__no">3</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/serving.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">금요 기도회</small><b>작은 자를 돌보는 손 (샘플)</b><span class="sm__v">마태복음 25:34-40</span><span class="sm__who">박요셉 부목사</span><time datetime="2026-11-27">2026-11-27</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li><li data-cat="수요 성경공부"><a href="/demo-files/tpl-medium/sermons/2/index.html"><span class="sm__no">2</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/cross.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">수요 성경공부</small><b>복음에 빚진 자 (샘플)</b><span class="sm__v">로마서 1:8-15</span><span class="sm__who">담임목사</span><time datetime="2026-11-25">2026-11-25</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li><li data-cat="주일 설교"><a href="/demo-files/tpl-medium/sermons/1/index.html"><span class="sm__no">1</span><span class="sm__img"><img src="/demo-files/tpl-medium/img/season.jpg" alt=""><i aria-hidden="true"></i></span><span class="sm__body"><small class="sm__cat">주일 설교</small><b>포도나무와 가지 (샘플)</b><span class="sm__v">요한복음 15:1-5</span><span class="sm__who">담임목사</span><time datetime="2026-11-22">2026-11-22</time><span class="sm__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></span></span></a></li></ul>
+      
+      
+    </section>
+    <script src="/demo-files/tpl-medium/medium/med.js"></script>
+  </main>
+</div>
+
+
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div>
+      <p class="ft__name">은혜교회</p>
+      <p>서울특별시 ○○구 은혜로 12<br>전화번호 : <a href="tel:020000000">02-000-0000</a></p>
+      <p class="ft__copy">© <span>2026</span> <span>은혜교회</span><span> (Grace Church)</span>. All rights reserved.</p>
+    </div>
+    <div class="ft__right">
+      <p class="ft__links"><a href="/demo-files/tpl-medium/privacy/index.html">개인정보처리방침</a><a href="/demo-files/tpl-medium/terms/index.html">이용약관</a></p>
+      <p class="ft__sns"><a href="https://www.youtube.com/@은혜교회" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="currentColor"/></svg></a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="top" href="#main" aria-label="맨 위로">↑</a>
+<script src="/demo-files/tpl-medium/medium/sub.js"></script>
+
+</body>
+</html>

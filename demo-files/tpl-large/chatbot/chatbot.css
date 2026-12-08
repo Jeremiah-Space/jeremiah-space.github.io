@@ -1,0 +1,112 @@
+/* 안내 챗봇 (PRD K3) — 시안 mockup/chatbot/chat.css v2(보고서 64 승인 12-07)를 옮김. 짜임 · 크기 · 부품 · 움직임은 사용자가 준 챗봇 레퍼런스(12-07) 그대로,
+   색은 템플릿 남색으로, 글꼴은 Pretendard로, 문구는 교회 안내로 바꿈.
+   새것(레퍼런스에 없음): 여는 단추, 머리의 카톡 상담 단추 · 닫기, 답 안의 표 · 바로가기 단추 */
+.cb { --bg: #eef1f6; --surface: #fff; --line: #e3e8f0; --text: #1b2233; --muted: #687184;
+  --me: #24457a; --me-2: #3a5f9c; --me-text: #fff; --bot: #f1f4f8; --online: #22b07d; --focus: #f0a400;
+  --radius: 20px; --ease: cubic-bezier(.22, 1, .36, 1); --kakao: #fee500;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; color: var(--text); line-height: normal; -webkit-font-smoothing: antialiased; }
+.cb *, .cb *::before, .cb *::after { box-sizing: border-box; }
+.cb button, .cb textarea { font: inherit; color: inherit; }
+.cb button { background: none; border: 0; cursor: pointer; }
+.cb ol { list-style: none; margin: 0; padding: 0; }
+.cb p { margin: 0; }
+.cb .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 새것: 여는 단추 (오른쪽 아래) */
+.cb__open { position: fixed; z-index: 55; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 8px; border-radius: 999px; background: var(--surface) !important; color: var(--text) !important; box-shadow: 0 18px 40px -16px rgba(17,28,51,.45), 0 0 0 1px var(--line); transition: transform .2s var(--ease), box-shadow .2s; }
+.cb__open:hover { transform: translateY(-2px); }
+.cb__open .cb__avatar { width: 40px; }
+.cb__open span:last-child { font-size: 14px; font-weight: 600; }
+.cb.is-open .cb__open { opacity: 0; visibility: hidden; transform: scale(.9); }
+
+/* 창: 레퍼런스 .chat (420 × 680, 모서리 28, 다섯 줄 격자) */
+.cb__win { position: fixed; z-index: 61; right: 24px; bottom: 24px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; width: min(420px, calc(100% - 32px)); height: min(680px, 88vh); overflow: hidden; border-radius: 28px; background: var(--surface); box-shadow: 0 30px 70px -30px rgba(17,28,51,.45), 0 0 0 1px rgba(17,28,51,.04);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.97); transform-origin: right bottom; transition: opacity .25s var(--ease), transform .35s var(--ease), visibility 0s .35s; }
+.cb.is-open .cb__win { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .35s var(--ease); }
+.cb--inline .cb__win { position: relative; right: auto; bottom: auto; width: 100%; height: 620px; opacity: 1; visibility: visible; transform: none; }
+
+/* 머리: 아바타 + 온라인 점, 이름 · 상태 */
+.cb__head { display: flex; align-items: center; gap: .75rem; padding: 1rem 1rem 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.cb__avatar { position: relative; flex: none; display: grid; place-items: center; width: 2.6rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg, var(--me-2), var(--me)); }
+.cb__avatar img { width: 58%; filter: brightness(0) invert(1); }
+.cb__avatar::after { content: ""; position: absolute; right: 0; bottom: 0; width: .7rem; aspect-ratio: 1; border: 2px solid var(--surface); border-radius: 50%; background: var(--online); }
+.cb__name { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.cb__status { font-size: 12.5px; color: var(--muted); }
+.cb__tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.cb__talk { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--kakao); color: #191600; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform .15s; }
+.cb__talk:active { transform: scale(.96); }
+.cb__talk svg { width: 15px; height: 15px; fill: #191600; }
+.cb__talk--form { background: var(--bot); color: var(--me); }
+.cb__talk--form svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.cb__close { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--muted) !important; transition: background-color .2s; }
+.cb__close:hover { background: var(--bot) !important; }
+.cb__close svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; }
+
+/* 대화 줄 */
+.cb .cb__log { display: flex; flex-direction: column; gap: .6rem; overflow-y: auto; padding: 1rem 1.1rem; scrollbar-width: thin; }
+.cb__log:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.cb__day { align-self: center; padding: .2rem .7rem; border-radius: 999px; font-size: 12px; color: var(--muted); background: var(--bot); }
+.cb__msg { display: grid; gap: .2rem; max-width: 84%; animation: cbPop .35s var(--ease); }
+.cb__msg--me { align-self: flex-end; justify-items: end; }
+.cb__bubble { padding: .65rem .9rem; border-radius: var(--radius); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.cb__msg--bot .cb__bubble { border-bottom-left-radius: 6px; background: var(--bot); white-space: normal; }
+.cb__msg--me .cb__bubble { border-bottom-right-radius: 6px; color: var(--me-text); background: linear-gradient(135deg, var(--me-2), var(--me)); }
+.cb__msg.is-grouped { margin-bottom: -.4rem; }
+.cb__msg.is-grouped .cb__meta { display: none; }
+.cb__msg--bot.is-grouped .cb__bubble { border-bottom-left-radius: var(--radius); }
+.cb__msg--me.is-grouped .cb__bubble { border-bottom-right-radius: var(--radius); }
+.cb__meta { display: flex; gap: .3rem; padding-inline: .4rem; font-size: 11px; color: var(--muted); }
+.cb__tick { color: var(--me); letter-spacing: -.2em; }
+@keyframes cbPop { from { opacity: 0; scale: .92; translate: 0 6px; } }
+
+/* 답 안 (새것: 교회 자료 표 · 바로가기) */
+.cb__bubble p + p { margin-top: 4px; }
+.cb__bubble dl { margin: 8px 0 2px; }
+.cb__bubble dl div { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-top: 1px solid #dfe4ec; font-size: 14px; }
+.cb__bubble dt { font-weight: 500; } .cb__bubble dd { margin: 0; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cb__bubble small { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.cb__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cb__acts a { display: inline-flex; align-items: center; padding: .4rem .8rem; border-radius: 999px; background: var(--surface); color: var(--me); font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: 0 0 0 1px #cfd8e6 inset; transition: background-color .2s; }
+.cb__acts a:hover { background: #f6f8fc; }
+.cb__acts a.kk { background: var(--kakao); color: #191600; box-shadow: none; }
+
+/* 입력 중 */
+.cb__typing { padding: 0 1.1rem .5rem; }
+.cb__typing[hidden] { display: none; }
+.cb__dots { display: inline-flex; gap: .3rem; padding: .75rem .9rem; border-radius: var(--radius); border-bottom-left-radius: 6px; background: var(--bot); }
+.cb__dots i { width: .45rem; aspect-ratio: 1; border-radius: 50%; background: var(--muted); animation: cbBounce 1.1s infinite ease-in-out; }
+.cb__dots i:nth-child(2) { animation-delay: .15s; } .cb__dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes cbBounce { 0%, 60%, 100% { opacity: .4; translate: 0 0; } 30% { opacity: 1; translate: 0 -4px; } }
+
+/* 빠른 답: 가로로 넘김, 누른 단추는 사라짐 */
+.cb__quick { display: flex; gap: .5rem; overflow-x: auto; padding: .25rem 1.1rem .6rem; scrollbar-width: none; }
+.cb__quick::-webkit-scrollbar { display: none; }
+.cb__quick[hidden] { display: none; }
+.cb .cb__qbtn { flex: none; padding: .45rem .85rem; border: 1px solid #c6d2e6 !important; border-radius: 999px; font-size: 13.5px; color: var(--me) !important; transition: background-color .2s, transform .15s; }
+.cb__qbtn:hover { background: #eef3fb !important; }
+.cb__qbtn:active { transform: scale(.96); }
+.cb__qbtn:focus-visible, .cb__send:focus-visible, .cb__talk:focus-visible, .cb__close:focus-visible, .cb__open:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* 쓰는 칸: 줄이 늘면 칸도 늘어남(120까지), 둥근 보내기 */
+.cb__composer { display: flex; align-items: flex-end; gap: .5rem; padding: .75rem 1rem 1rem; border-top: 1px solid var(--line); }
+.cb__composer textarea { flex: 1; min-width: 0; max-height: 120px; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 22px; background: var(--bot); font-size: 15px; line-height: 1.4; resize: none; overflow-y: hidden; }
+.cb__composer textarea:focus-visible { outline: none; border-color: var(--me); background: var(--surface); }
+.cb__send { display: grid; place-items: center; width: 2.75rem; aspect-ratio: 1; flex: none; border-radius: 50%; color: #fff !important; background: var(--me) !important; transition: background-color .2s, transform .15s var(--ease); }
+.cb__send:hover { background: #1a3563 !important; transform: rotate(-12deg); }
+.cb__send:active { transform: scale(.92); }
+
+/* 휴대폰: 화면 전체 */
+@media (max-width: 480px) {
+  .cb__open { right: 16px; bottom: 16px; }
+  .cb:not(.cb--inline) .cb__win { right: 0; bottom: 0; width: 100%; height: 100dvh; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb__msg { animation: none; } .cb__dots i { animation-duration: 2.4s; }
+  .cb__qbtn, .cb__send, .cb__win { transition: none; }
+}
+
+/* 실제 화면에서 더함: 맨 위로 단추(중형)는 여는 단추 위로 올림, 홈 팝업(z 60) 아래에 여는 단추 */
+.cb ~ .top { bottom: 92px; }
+.cb.is-open ~ .top { visibility: hidden; }
+@media (max-width: 480px) { .cb ~ .top { bottom: 80px; right: 16px; } }
+@media print { .cb { display: none; } }

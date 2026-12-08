@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 신청 확인 | 은혜교회</title>
+<meta name="description" content="교육 · 행사 신청을 접수 번호로 확인하고 취소합니다.">
+<meta name="_csrf_header" content="X-XSRF-TOKEN">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/600.css">
+<link rel="stylesheet" href="/demo-files/tpl-medium/css/style.css">
+<link rel="stylesheet" href="/demo-files/tpl-medium/css/events.css">
+<style>#cb{display:none!important}</style></head>
+<body>
+
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/demo-files/tpl-medium/index.html"><img class="brand-mark" src="/demo-files/tpl-medium/img/logo-mark.png" alt=""><span class="brand-text">은혜교회</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">메뉴
+      <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="/demo-files/tpl-medium/index.html">홈</a></li>
+        <li><a href="/demo-files/tpl-medium/about/index.html">교회소개</a></li>
+        <li><a href="/demo-files/tpl-medium/worship/index.html">예배</a></li>
+        <li><a href="/demo-files/tpl-medium/sermons/index.html">말씀</a></li>
+        <li><a href="/demo-files/tpl-medium/education/index.html" aria-current="page">교육·양육</a></li>
+        <li><a href="/demo-files/tpl-medium/community/index.html">공동체</a></li>
+        <li><a href="/demo-files/tpl-medium/news/index.html">소식·주보</a></li>
+        <li><a href="/demo-files/tpl-medium/newcomer/index.html">새가족 등록</a></li>
+      </ul>
+      
+        <a class="btn-new" href="#" id="auth-btn">로그인</a>
+        
+      
+      
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="post-band"><div class="wrap"><a class="back" href="/demo-files/tpl-medium/events/index.html">← 교육 · 행사 목록</a><h1>내 신청 확인</h1><p class="post-meta">비회원으로 신청하셨다면 접수 번호와 휴대폰 뒤 4자리로 확인합니다.</p></div></div>
+  <div class="wrap ev-check">
+    <form class="form-wrap f" id="ck-form" novalidate>
+      <div class="form-grid">
+        <div><label for="ck-no">접수 번호</label><input id="ck-no" type="text" required maxlength="12" placeholder="E2611-0142" autocapitalize="characters"></div>
+        <div><label for="ck-tel">휴대폰 뒤 4자리</label><input id="ck-tel" type="text" required inputmode="numeric" maxlength="4" placeholder="5678"></div>
+      </div>
+      <p class="form-msg err" id="ck-err" role="alert" hidden></p>
+      <div class="form-actions"><button class="btn-new" type="submit">확인하기</button><a href="#">회원은 로그인해서 보기</a></div>
+    </form>
+    <!-- 확인 결과: events.js가 채운다 -->
+    <section class="ev-result" id="ck-result" hidden aria-live="polite" tabindex="-1">
+      <header><b id="ck-title">행사</b><span class="ev-pill" id="ck-pill">상태</span></header>
+      <dl><dt>접수 번호</dt><dd id="ck-code"></dd><dt>일시</dt><dd id="ck-when"></dd><dt>신청한 사람</dt><dd id="ck-who"></dd><dt>신청 마감</dt><dd id="ck-close"></dd></dl>
+      <div class="form-actions"><a class="btn-line" id="ck-event" href="/demo-files/tpl-medium/events/index.html">행사 보기</a><button class="btn-line" type="button" id="ck-cancel">신청 취소</button></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img class="f-mark" src="/demo-files/tpl-medium/img/logo-mark.png" alt=""><span class="f-logo f-logo-text">은혜교회</span>
+    <dl>
+      <div><dt>주소</dt><dd>서울특별시 ○○구 은혜로 12</dd></div>
+      <div><dt>전화</dt><dd><a href="tel:020000000">02-000-0000</a></dd></div>
+      <div><dt>이메일</dt><dd><a href="mailto:church@example.com">church@example.com</a></dd></div>
+      <div><dt>유튜브</dt><dd><a href="https://www.youtube.com/@은혜교회" target="_blank" rel="noopener">@은혜교회</a></dd></div>
+    </dl>
+    <p class="copy"><a class="f-policy" href="/demo-files/tpl-medium/privacy/index.html"><b>개인정보처리방침</b></a> · <a class="f-policy" href="/demo-files/tpl-medium/terms/index.html">이용약관</a><br>
+      © <span>2026</span> <span>은혜교회</span><span> (Grace Church)</span></p>
+  </div>
+</footer>
+
+
+<script src="/demo-files/tpl-medium/js/main.js"></script>
+<script src="/demo-files/tpl-medium/js/events.js"></script>
+
+</body>
+</html>
